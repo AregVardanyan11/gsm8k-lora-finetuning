@@ -1,0 +1,95 @@
+﻿n: 1319 1319
+03 acc 947/1319 = 71.80%
+02 acc 762/1319 = 57.77%
+both 666 | only03 281 | only02 96 | neither 276
+McNemar exact p = 3.64e-22
+03 outputs with ####: 1306/1319 | no pred: 0 | output chars median 465 max 2087
+02 output chars median 215
+03 without ####: 13 correct among them: 1
+wrong: 372 | within 10% of gold: 39
+wrong where 'answer is X' != #### value: 0
+
+train loss: [(10, 0.528), (20, 0.402), (30, 0.335), (40, 0.347), (50, 0.346), (60, 0.319), (70, 0.31), (80, 0.305), (90, 0.314), (100, 0.318), (110, 0.317), (120, 0.305), (130, 0.29), (140, 0.324), (150, 0.327), (160, 0.316), (170, 0.287), (180, 0.304), (190, 0.305), (200, 0.294), (210, 0.308), (220, 0.286), (230, 0.296), (240, 0.31), (250, 0.291), (260, 0.321), (270, 0.332), (280, 0.317), (290, 0.307), (300, 0.326), (310, 0.308), (320, 0.305), (330, 0.32), (340, 0.284), (350, 0.29), (360, 0.319), (370, 0.302), (380, 0.286), (390, 0.302), (400, 0.302), (410, 0.324), (420, 0.301), (430, 0.313)]
+val loss: [(100, 0.324), (200, 0.316), (300, 0.309), (400, 0.308), (432, 0.308)]
+
+=== Q1 03 output ===
+  Let's break down the problem step by step:
+
+1. Janet's ducks lay 16 eggs per day.
+2. She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+3. She bakes muffins for her friends with 4 eggs, so she has 13 - 4 = 9 eggs left.
+4. She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 x $2 = $18 per day.
+
+Thus, Janet makes 18 dollars every day at the farmers' market.
+#### 18 
+ gold 18 pred 18
+
+=== example fixed by 03 (02 wrong) ===
+Q: Janet�s ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells the remainder at the farmers' market daily for $2 per fresh duck egg. How much in dollars does she make every day at the farmers' market?
+02:  The ducks lay 16 * 3 = 48 eggs for breakfast every week.
+She gives bakers 4 * 7 = 28 eggs for muffins every week.
+She has 48 - 3 * 7 = 27 eggs left for the market every week.
+She sells the eggs for $2 * 27 = $54 every week.
+#### 54
+03:  Let's break down the problem step by step:
+
+1. Janet's ducks lay 16 eggs per day.
+2. She eats 3 eggs for breakfast every morning, so she has 16 - 3 = 13 eggs left.
+3. She bakes muffins for her friends with 4 eggs, so she has 13 - 4 = 9 eggs left.
+4. She sells the remainder at the farmers' market daily for $2 per fresh duck egg, so she makes 9 x $2 = $18 per day.
+
+Thus, Janet makes 18 dollars every day at the farmers' market.
+#### 18
+
+=== a few 03 errors ===
+------------------------------------------------------------
+Q: Josh decides to try flipping a house.  He buys a house for $80,000 and then puts in $50,000 in repairs.  This increased the value of the house by 150%.  How much profit did he make?
+OUT:  Let's break down the problem step by step:
+
+1. Josh buys a house for $80,000.
+2. He puts in $50,000 in repairs, so the total cost of the house is $80,000 + $50,000 = $130,000.
+3. The value of the house increased by 150%, which means the new value of the house is $130,000 + (150% of $130,000) = $130,000 + $195,000 = $325,000.
+4. The profit is the difference between the new value of the house and the total cost of the house, which is $325,000 - $130,000 = $195,000.
+
+So, Josh made a profit of 195,000 dollars.
+#### 195000
+gold 70000 pred 195000
+------------------------------------------------------------
+Q: James decides to run 3 sprints 3 times a week.  He runs 60 meters each sprint.  How many total meters does he run a week?
+OUT:  James runs 3 sprints 3 times a week.
+Each sprint is 60 meters.
+So the total distance he runs per week is 3 * 60 = 180 meters.
+Thus, James runs 180 meters a week.
+#### 180
+gold 540 pred 180
+------------------------------------------------------------
+Q: Carla is downloading a 200 GB file. Normally she can download 2 GB/minute, but 40% of the way through the download, Windows forces a restart to install updates, which takes 20 minutes. Then Carla has to restart the download from the beginning. How load does it take to download the file?
+OUT:  Let's break down the download process into two parts: the first 60% and the second 40%.
+
+The first 60% of the download is 200 GB * 60 / 100 = 120 GB.
+Carla can download 2 GB/minute, so it will take her 120 GB / 2 GB/minute = 60 minutes to download the first 60% of the file.
+
+The second 40% of the download is 200 GB * 40 / 100 = 80 GB.
+Carla can download 2 GB/minute, so it will take her 80 GB / 2 GB/minute = 40 minutes to download the second 40% of the file.
+
+The total time to download the file is the sum of the time for the first 60% and the second 40%, which is 60 minutes + 40 minutes = 100 minutes.
+
+Thus, it takes Carla 100 minutes to download the file.
+#### 100
+gold 160 pred 100
+------------------------------------------------------------
+Q: John drives for 3 hours at a speed of 60 mph and then turns around because he realizes he forgot something very important at home.  He tries to get home in 4 hours but spends the first 2 hours in standstill traffic.  He spends the next half-hour driving at a speed of 30mph, before being able to drive the remaining time of the 4 hours going at 80 mph.  How far is he from home at the end of those 4 
+OUT:  Let's break down John's trip into three parts:
+
+1. The first 3 hours at 60 mph: Distance = Speed x Time = 60 mph x 3 hours = 180 miles.
+2. The first 2 hours in standstill traffic: Distance = 0 miles (since he's not moving).
+3. The next half-hour at 30 mph: Distance = Speed x Time = 30 mph x 0.5 hours = 15 miles.
+4. The remaining 2 hours at 80 mph: Distance = Speed x Time = 80 mph x 2 hours = 160 miles.
+
+Total distance traveled = 180 miles + 0 miles + 15 miles + 160 miles = 355 miles.
+
+Since John started 180 miles away from home, he is now 355 - 180 = 175 miles away from home.
+
+So, John is 175 miles away from home at the end of those 4 hours.
+#### 175
+gold 45 pred 175
