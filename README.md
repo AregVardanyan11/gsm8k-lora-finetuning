@@ -21,7 +21,7 @@ notebooks/   01_baseline, 02_finetune_lora, 03_finetune_omi2  (Kaggle notebooks)
 scripts/     analyze_runs.py and helpers
 results/     predictions (.jsonl), loss curves (.png), analysis (.txt)
 ```
-Trained adapter + model card: **🤗 https://huggingface.co/aregv11/qwen2.5-1.5b-gsm8k-omi2-lora**
+The trained LoRA adapter is available on request.
 
 ## Training setup
 LoRA r=16, alpha=32, dropout=0.05 on q/k/v/o/gate/up/down · AdamW, lr 2e-4, cosine,
